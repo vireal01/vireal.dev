@@ -35,6 +35,7 @@ Expected public routes:
 - `/vmtr01/privacy/`
 - `/vmtr01/terms/`
 - `/vmtr01/support/`
+- `/vmtr01/troubleshooting/`
 
 ## Before VMTR01 store submission
 
