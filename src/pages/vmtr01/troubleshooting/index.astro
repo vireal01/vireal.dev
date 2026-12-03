@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const imageDirectory = '/vmtr01/troubleshooting/images';
+---
+<BaseLayout
+  title="VMTR-01 Troubleshooting — USB audio connection"
+  description="Follow these Android USB settings to connect a USB audio device when VMTR-01 does not detect it."
+>
+  <a class="back-link" href="/vmtr01/">VMTR-01</a>
+  <h1>Troubleshooting</h1>
+  <p class="lede">
+    If VMTR-01 shows <strong>No recording device connected</strong> while your USB audio device is plugged in,
+    try changing which device controls the USB connection in Android.
+  </p>
+  <img
+    class="symptom"
+    src={`${imageDirectory}/no-device.webp`}
+    alt="VMTR-01 displays No recording device connected."
+    width="684"
+    height="170"
+  />
+
+  <section class="section" aria-labelledby="usb-connection">
+    <h2 id="usb-connection">Connect your USB audio device</h2>
+    <ol class="steps">
+      <li>
+        <h3>Open Android’s USB preferences</h3>
+        <p>
+          Keep your audio device plugged in. Swipe down from the top of your phone to open notifications.
+          Find <strong>Charging this device via USB</strong>, expand it if needed, then tap it to open
+          <strong>USB Preferences</strong>.
+        </p>
+        <div class="screenshots">
+          <figure>
+            <img src={`${imageDirectory}/usb-notification.webp`} alt="The USB charging notification has an expand chevron on the right." width="684" height="257" loading="lazy" />
+            <figcaption>Expand the USB notification.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${imageDirectory}/usb-notification-expanded.webp`} alt="The expanded USB notification reads Tap for more options." width="684" height="305" loading="lazy" />
+            <figcaption>Tap the expanded notification.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li>
+        <h3>Switch USB control to Connected device</h3>
+        <p>
+          Under <strong>USB controlled by</strong>, select <strong>Connected device</strong> if
+          <strong>This device</strong> is selected. Wait for the switch to finish. Your audio device
+          may then appear under <strong>Connected devices</strong>, as OP-XY does in the example.
+        </p>
+        <div class="screenshots">
+          <figure>
+            <img src={`${imageDirectory}/usb-control-before.webp`} alt="USB Preferences with This device selected under USB controlled by." width="684" height="692" loading="lazy" />
+            <figcaption>Before switching</figcaption>
+          </figure>
+          <figure>
+            <img src={`${imageDirectory}/usb-control-after.webp`} alt="USB Preferences with Connected device selected and OP-XY listed under Connected devices." width="684" height="903" loading="lazy" />
+            <figcaption>After switching</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li>
+        <h3>Return to VMTR-01</h3>
+        <p>
+          Look for your device name and the green <strong>Connected</strong> status.
+          <strong>Ready to record</strong> confirms the app can start a recording.
+        </p>
+        <div class="screenshots">
+          <figure>
+            <img src={`${imageDirectory}/ready-to-record.webp`} alt="VMTR-01 shows OP-XY with eight inputs, Connected, and Ready to record." width="684" height="920" loading="lazy" />
+            <figcaption>OP-XY connected and ready to record.</figcaption>
+          </figure>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section prose" aria-labelledby="still-disconnected">
+    <h2 id="still-disconnected">Still disconnected?</h2>
+    <ul>
+      <li>If the USB notification is missing, reconnect your powered-on audio device using a USB cable that supports data transfer.</li>
+      <li>USB settings and labels may vary by Android phone. If the switch is unavailable or your device still doesn’t appear in VMTR-01, <a href="mailto:support@vireal.dev">email VMTR-01 support</a> with your phone model, Android version, and audio device model.</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .back-link {
+    font-weight: 650;
+    text-underline-offset: 0.2em;
+  }
+
+  .steps {
+    margin: 0;
+    padding-left: 1.65rem;
+  }
+
+  .steps li {
+    border-bottom: 1px solid #deded8;
+    padding: 1.5rem 0 2rem 0.35rem;
+  }
+
+  .steps li::marker {
+    font-weight: 700;
+  }
+
+  .steps p {
+    margin: 0 0 1.25rem;
+    max-width: 650px;
+  }
+
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+    max-width: 650px;
+  }
+
+  figure {
+    margin: 0;
+    max-width: 340px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .symptom {
+    max-width: 500px;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: #555550;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 2.4rem;
+    }
+  }
+</style>
